@@ -4,5 +4,5 @@
 /**
  * 
  */
-module JFLM_project {
+module KPFL_project {
 }
