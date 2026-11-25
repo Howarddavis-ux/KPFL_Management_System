@@ -3,10 +3,12 @@ package ui;
 import java.io.IOException;
 import java.util.Scanner;
 import io.FileManager;
+import report.Reports;
 
 public class MainMenu {
 	private static final int MAX_SPECTATORS = 200;
 	private FileManager fileManager;
+	private Reports reports;
 	private Scanner scanner = new Scanner(System.in);
 	
 
@@ -28,7 +30,7 @@ public class MainMenu {
 	public void allMenu() {
 		int choice = -1;
 		while(choice != 0) {
-			System.out.println("\n===== KPFL MATCH-DAY MANAGEMENT SYSTEM =====");
+			System.out.println("\n===== KPFL MATCH DAY MANAGEMENT SYSTEM =====");
             System.out.println("1. Teams, players and coaches");
             System.out.println("2. Stadiums and match officials");
             System.out.println("3. Fixtures and results");
@@ -40,6 +42,7 @@ public class MainMenu {
             System.out.println("0. Exit");
             System.out.print("Select Option: ");
             choice = scanner.nextInt();
+            
             if (choice == 1 ) teamMenu();
             else if (choice == 2) stadiumMenu();
             else if (choice == 3) fixtureMenu();
@@ -51,7 +54,7 @@ public class MainMenu {
             else if (choice != 0) System.out.println("Invalid Input");
             
 		}
-		 System.out.println("Goodbye!");
+		 System.out.println("Exited Program!");
 	}
 	private void teamMenu() {
         int choice = -1;
@@ -77,10 +80,9 @@ public class MainMenu {
 	private void stadiumMenu() {
 		int choice = -1;
 		while (choice != 0) {
-			System.out.println("\n--- FIXTURES ---");
-	        System.out.println("1. Create fixture       2. List fixtures               3. Assign official");
-            System.out.println("4. Record result        5. Inspect match preparation   0. Back");
-            System.out.print("Select option: ");
+			System.out.println("\n--- STADIUMS AND OFFICIALS ---");
+            System.out.println("1. Register stadium     2. List stadiums       3. Change field condition");
+            System.out.println("4. Register official    5. List officials      0. Back");
             choice = scanner.nextInt();
             try {
                 
@@ -131,7 +133,7 @@ public class MainMenu {
 			System.out.println("\n--- SHOP at  Stadium name  ---");
             System.out.println("1. Add merchandise      2. Add food/drink      3. List products");
             System.out.println("4. Restock              5. Remove product      6. Make a sale");
-            System.out.println("7. Save inventory (random access file)         8. Load inventory from file");
+            System.out.println("7. Save inventory                              8. Load inventory from file");
             System.out.println("9. View one record from the file (by position) 0. Back");
             System.out.print("Select option: ");
             choice = scanner.nextInt();

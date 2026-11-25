@@ -5,9 +5,9 @@ import java.io.IOException;
 
 public class Reports {
 	
-	 public void saveReport(String reportText, String fileName) throws IOException {
+	 public void saveReport(String reportOutput, String fileName) throws IOException {
         FileWriter out = new FileWriter(fileName);
-        out.write(reportText);
+        out.write(reportOutput);
         out.close();
     }
 
