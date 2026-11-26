@@ -1,8 +1,10 @@
+package object;
 /*
  * Author: Alex C. Christie
  * Date: November 24, 2026
  * Description: Represents a match official (referee, assistant referee, etc.) and tracks availability.
  */
+import exceptions.LeagueValidationException;
 
 public class MatchOfficial extends Person
 {

@@ -1,9 +1,11 @@
+package object;
 /*
  * Author: Alex C. Christie
  * Date: November 24, 2026
  * Description: Manages a football team's details, registration status, players, and coaches.
  */
 
+import exceptions.LeagueValidationException;
 import java.io.Serializable;
 import java.util.ArrayList;
 

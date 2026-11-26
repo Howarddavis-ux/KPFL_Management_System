@@ -1,9 +1,10 @@
+package object;
 /*
  * Author: Alex C. Christie
  * Date: November 24, 2026
  * Description: Represents the league commissioner responsible for approving or suspending teams.
  */
-
+import exceptions.LeagueValidationException;
 public class LeagueCommissioner extends Person
 {
     private static final long serialVersionUID = 1L;

@@ -1,10 +1,13 @@
+package object;
 /*
  * Author: Alex C. Christie
  * Date: November 24, 2026
  * Description: Abstract superclass representing a person in the Kingston Premier Football League.
  */
 
+import exceptions.LeagueValidationException;
 import java.io.Serializable;
+
 
 public abstract class Person implements Serializable
 {

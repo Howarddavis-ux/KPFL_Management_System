@@ -1,8 +1,5 @@
 package object;
 
-import test.Ticket;
-import test.FootballTeam;
-import test.MatchOfficial;
 
 public class Fixture {
 	//Attributes

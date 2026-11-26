@@ -1,8 +1,6 @@
-/*
- * Author: Alex C. Christie
- * Date: November 24, 2026
- * Description: Represents a team coach with qualification, role, and team assignment.
- */
+package object;
+
+import exceptions.LeagueValidationException;
 
 public class Coach extends Person
 {
