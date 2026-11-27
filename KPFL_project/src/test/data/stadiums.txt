@@ -1,0 +1,4 @@
+STD-01,National Stadium,Kingston,35000,Good,1500.0
+STD-02,Sabina Park,Kingston,20000,Fair,1200.0
+STD-03,Jarrett Park,Montego Bay,8000,Good,1000.0
+STD-04,Trelawny Stadium,Falmouth,25000,Excellent,2000.0

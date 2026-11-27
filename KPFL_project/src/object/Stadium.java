@@ -162,7 +162,7 @@ public class Stadium
 	
 	public String toFileString()//formats stadium info for saving to a file
 	{
-		return stadiumId + "|" + name + "|" + location + "|" + seatingCapacity + "|" + fieldCondition + "|" + ticketPrice;// combines Stadium info into one String that can be written to a file. "+" joins values together and "|" separates each value
+		return stadiumId + "," + name + "," + location + "," + seatingCapacity + "," + fieldCondition + "," + ticketPrice;// combines Stadium info into one String that can be written to a file. "+" joins values together and "," separates each value
 	}
 	
 	@Override //inheritance

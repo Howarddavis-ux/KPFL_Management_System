@@ -3,6 +3,10 @@ package ui;
 import java.io.IOException;
 import java.util.Scanner;
 import io.FileManager;
+import object.FootballTeam;
+import object.MatchOfficial;
+import object.Spectator;
+import object.Stadium;
 import report.Reports;
 
 public class MainMenu {
@@ -183,13 +187,39 @@ public class MainMenu {
         }*/
     }
     
-    private void loadAll() {
-        /*try {
-            
-        } catch (Exception e) {
-            System.out.println("Could not load: " + e.getMessage());
-        }*/
-    }
+	private void loadAll() {
+	    try {
+	        //FootballLeague fresh = new FootballLeague(league.getLeagueName(), league.getSeason(), league.getCommissioner());
+	
+	        FootballTeam[] teams = fileManager.loadTeams();
+	        for (int i = 0; i < teams.length; i++) fresh.registerTeam(teams[i]);
+	        fileManager.loadPlayers(teams);
+	        fileManager.loadCoaches(teams);
+	
+	        Stadium[] stadiums = fileManager.loadStadiums();
+	        for (int i = 0; i < stadiums.length; i++) fresh.registerStadium(stadiums[i]);
+	
+	        MatchOfficial[] officials = fileManager.loadOfficials();
+	        for (int i = 0; i < officials.length; i++) fresh.registerOfficial(officials[i]);
+	
+	        Spectator[] loadedSpectators = fileManager.loadSpectators();
+	        Spectator[] newSpectators = new Spectator[MAX_SPECTATORS];
+	        for (int i = 0; i < loadedSpectators.length && i < MAX_SPECTATORS; i++) newSpectators[i] = loadedSpectators[i];
+	
+	        Fixture[] fixtures = fileManager.loadFixtures(teams, stadiums, officials);
+	        for (int i = 0; i < fixtures.length; i++) fresh.addLoadedFixture(fixtures[i]);
+	        fileManager.loadTickets(fixtures, loadedSpectators);
+	
+	        //league = fresh;                                  // everything loaded OK - switch over
+	        spectators = newSpectators;
+	        spectatorCount = Math.min(loadedSpectators.length, MAX_SPECTATORS);
+	        reports = new ReportGenerator(league);
+	        System.out.println("Loaded " + teams.length + " teams, " + stadiums.length + " stadiums, "
+	                + officials.length + " officials, " + fixtures.length + " fixtures.");
+	    } catch (Exception e) {
+	        System.out.println("Could not load: " + e.getMessage());
+	    }
+	}
 	
 	
 

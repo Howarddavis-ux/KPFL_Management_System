@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class FootballTeam implements Serializable
 {
     private static final long serialVersionUID = 1L;
-    private static final int MAX_PLAYER = 25;
+    public static final int MAX_PLAYERS = 25;
 
     private String registrationNumber;
     private String teamName;
@@ -333,4 +333,8 @@ public class FootballTeam implements Serializable
         return coaches.get(index);
     }
     public int getCoachNum() { return coachNum; }
+    
+    public boolean canPlay() {
+        return status.equals("REGISTERED");
+    }
 }

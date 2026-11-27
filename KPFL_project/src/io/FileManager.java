@@ -168,6 +168,27 @@ public class FileManager {
 	}
 	
 	//Stadiums
+	public void saveStadiums(Stadium[] stadiums, int count) throws IOException {
+	        String[] lines = new String[count];
+	        for (int i = 0; i < count; i++) {
+	            lines[i] = stadiums[i].toFileString();
+	        }
+	        storeLines("stadiums.txt", lines, count);
+	}
+	
+	public Stadium[] loadStadiums() throws IOException {
+	    String[] lines = retrieveAllLines("stadiums.txt");
+	    Stadium[] stadiums = new Stadium[lines.length];
+	    for (int i = 0; i < lines.length; i++) {
+	        try {
+	            String[] f = lines[i].split(",");
+	            stadiums[i] = new Stadium(f[0], f[1], f[2], Integer.parseInt(f[3]), f[4], Double.parseDouble(f[5]));
+	        } catch (Exception e) {
+	            throw new IOException("Bad line in stadiums.txt: " + lines[i]);
+	        }
+	    }
+	    return stadiums;
+	}
 	
 	//Match Officials
 	public void saveOfficials(MatchOfficial[] officials, int count) throws IOException {

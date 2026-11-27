@@ -5,6 +5,7 @@ import java.io.IOException;
 
 import object.FootballTeam;
 import object.Player;
+import object.Stadium;
 import object.Ticket;
 
 import io.FileManager;
@@ -31,10 +32,25 @@ public class Driver {
 
 			FootballTeam[] teams = { team1, team2 };
 			
-			//FileManager manage = new FileManager("src/test/data");
+			FileManager manage = new FileManager("src/test/data");
 			FileManager manage2 = new FileManager("src/test/data");
 			//manage.saveTeams(teams, 2);
-			System.out.println(Arrays.toString(manage2.loadTeams()));
+			FootballTeam[] teamsTest = manage2.loadTeams();
+			System.out.println(teamsTest[0].toString());
+			
+			Stadium[] stadiums = {
+			    new Stadium("STD-01", "National Stadium", "Kingston", 35000, "Good", 1500.00),
+			    new Stadium("STD-02", "Sabina Park", "Kingston", 20000, "Fair", 1200.00),
+			    new Stadium("STD-03", "Jarrett Park", "Montego Bay", 8000, "Good", 1000.00),
+			    new Stadium("STD-04", "Trelawny Stadium", "Falmouth", 25000, "Excellent", 2000.00)
+			};
+			
+			manage.saveStadiums(stadiums, 4);
+			Stadium[] stadTest = manage2.loadStadiums();
+			System.out.println(stadTest[0].toFileString());
+			
+			
+			
 		}catch (Exception e) {
 			e.printStackTrace();
 		}
