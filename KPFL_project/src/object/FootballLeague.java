@@ -130,10 +130,13 @@ public class FootballLeague {
        if (home == null || away == null || stadium == null) {
             throw new InvalidDataException("Home team, away team and stadium must all exist.");
         }
-        if (!home.canPlay()) {
+        if (home == away || home.getRegistrationNumber().equalsIgnoreCase(away.getRegistrationNumber())) {
+            throw new InvalidDataException("Home team and away team cannot be the same.");
+        }
+        if (!home.isEligible()) {
             throw new TeamNotEligibleException(home.getTeamName() + " is not registered/approved (status: " + home.getStatus() + ").");
         }
-        if (!away.canPlay()) {
+        if (!away.isEligible()) {
             throw new TeamNotEligibleException(away.getTeamName() + " is not registered/approved (status: " + away.getStatus() + ").");
         }
         if (!stadium.isUsable()) {
@@ -147,7 +150,7 @@ public class FootballLeague {
         }
         Fixture fixture = new Fixture(fixtureId, home, away, stadium, date, time);
         for (int i = 0; i < fixtureCount; i++) {
-            if (fixtures[i].getStatus().equals("SCHEDULED") && fixtures[i].clashesWith(fixture)) {
+            if (fixtures[i].getStatus().equalsIgnoreCase("Scheduled") && fixtures[i].clashesWith(fixture)) {
                 throw new SchedulingConflictException("Clash with fixture " + fixtures[i].getFixtureId()
                         + " (same date/time and the same team or stadium).");
             }

@@ -12,32 +12,29 @@ import java.util.ArrayList;
 public class FootballTeam implements Serializable
 {
     private static final long serialVersionUID = 1L;
-    public static final int MAX_PLAYERS = 25;
 
     private String registrationNumber;
     private String teamName;
     private String parish;
     private int squadSize; // Maximum allowed players in the squad
-    private int coachNum;
     private String status; // Registered, Unregistered, Suspended
     private ArrayList<Player> players;
     private ArrayList<Coach> coaches;
 
-    // Default constructor
     public FootballTeam()
     {
         this.teamName = "";
         this.parish = "";
         this.registrationNumber = "";
-        this.squadSize = 0;
-        this.coachNum = 0;
+        this.squadSize = 25;
         this.status = "Unregistered";
         this.players = new ArrayList<Player>();
         this.coaches = new ArrayList<Coach>();
     }
 
     // Primary constructor
-    public FootballTeam(String teamName, String parish, String registrationNumber, int squadSize, String status) throws LeagueValidationException
+    public FootballTeam(String registrationNumber, String teamName, String parish,
+            int squadSize, String status) throws LeagueValidationException
     {
         setTeamName(teamName);
         setParish(parish);
@@ -103,7 +100,17 @@ public class FootballTeam implements Serializable
         }
         this.squadSize = squadSize;
     }
-
+    
+    
+    public int getTeamSize()
+    {
+        return players.size();
+    }
+    public int getCoachNum() 
+    { 
+    	return coaches.size(); 
+    }
+    
     public String getStatus()
     {
         return status;
@@ -135,9 +142,16 @@ public class FootballTeam implements Serializable
     {
         return coaches;
     }
-
+    
+    public Player getPlayer(int index) {
+        return players.get(index);
+    }
+    public Coach getCoach(int index) {
+        return coaches.get(index);
+    }
+    
     // Used by Member 3's Fixture class to verify team eligibility
-    public boolean isEligibleForFixture()
+    public boolean isEligible()
     {
         return status.equalsIgnoreCase("Registered");
     }
@@ -172,7 +186,6 @@ public class FootballTeam implements Serializable
         }
 
         players.add(player);
-        squadSize++;
     }
 
     // Update an existing player's mutable details
@@ -245,7 +258,6 @@ public class FootballTeam implements Serializable
 
         coach.setTeamAssignment(this.teamName);
         coaches.add(coach);
-        coachNum++;
     }
 
     // Remove a coach by ID
@@ -284,7 +296,7 @@ public class FootballTeam implements Serializable
         System.out.println("Parish: " + parish);
         System.out.println("Registration #: " + registrationNumber);
         System.out.println("Status: " + status);
-        System.out.println("Squad: " + players.size() + " / " + squadSize);
+        System.out.println("Squad: " + getTeamSize() + " / " + squadSize);
         System.out.println("----------------------------------------");
 
         System.out.println("Coaches:");
@@ -318,7 +330,7 @@ public class FootballTeam implements Serializable
     @Override
     public String toString()
     {
-        return teamName + " (" + parish + ") | Reg#: " + registrationNumber + " | Status: " + status + " | Players: " + players.size() + "/" + squadSize;
+        return teamName + " (" + parish + ") | Reg#: " + registrationNumber + " | Status: " + status + " | Players: " + getTeamSize() + "/" + squadSize;
     }
     
     public String toCSVString() {
@@ -326,15 +338,5 @@ public class FootballTeam implements Serializable
     	
     }
     
-    public Player getPlayer(int index) {
-        return players.get(index);
-    }
-    public Coach getCoach(int index) {
-        return coaches.get(index);
-    }
-    public int getCoachNum() { return coachNum; }
-    
-    public boolean canPlay() {
-        return status.equals("REGISTERED");
-    }
+
 }

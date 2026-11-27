@@ -22,11 +22,11 @@ public class Driver {
 			    new Player("104", "Traci-Ann Campbell", 16, "Female", "Midfielder", 8, 2, "Active")
 			};
 
-			FootballTeam team1 = new FootballTeam("Portmore United FC", "St. Catherine", "001", 22, "Registered");
+			FootballTeam team1 = new FootballTeam("001", "Portmore United FC", "St. Catherine", 22, "Registered");
 			team1.addPlayer(players[0]);
 			team1.addPlayer(players[2]);
 
-			FootballTeam team2 = new FootballTeam("Kingston Strikers SC", "Kingston", "002", 18, "Unregistered");
+			FootballTeam team2 = new FootballTeam("002", "Kingston Strikers SC", "Kingston", 18, "Unregistered");
 			team2.addPlayer(players[1]);
 			team2.addPlayer(players[3]);
 
@@ -34,7 +34,7 @@ public class Driver {
 			
 			FileManager manage = new FileManager("src/test/data");
 			FileManager manage2 = new FileManager("src/test/data");
-			//manage.saveTeams(teams, 2);
+			manage.saveTeams(teams, 2);
 			FootballTeam[] teamsTest = manage2.loadTeams();
 			System.out.println(teamsTest[0].toString());
 			
