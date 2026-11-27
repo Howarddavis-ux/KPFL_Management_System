@@ -94,4 +94,9 @@ public class Coach extends Person
     {
         return super.toString() + " | Role: " + coachingRole + " | Qualification: " + qualification + " | Team: " + teamAssignment;
     }
+    
+    @Override
+    public String toCSVString() {
+    	return super.toCSVString() + "," + qualification + "," + coachingRole + "," + teamAssignment;
+    }
 }

@@ -23,9 +23,7 @@ public class Ticket
     }
 
     // Primary constructor
-    public Ticket(String ticketId, String fixtureId,
-                  int seatNumber, double price,
-                  Spectator spectator)
+    public Ticket(String ticketId, String fixtureId, int seatNumber, double price, Spectator spectator)
     {
         this.ticketId = ticketId;
         this.fixtureId = fixtureId;
@@ -112,7 +110,7 @@ public class Ticket
     }
 
     // Format information for file storage
-    public String toFileString()
+    public String toCSVString()
     {
         String spectatorId = "";
 

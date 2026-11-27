@@ -136,4 +136,9 @@ public class Player extends Person
     {
         return super.toString() + " | Pos: " + position + " | #" + jerseyNumber + " | Goals: " + goals + " | Status: " + playingStatus;
     }
+    
+    @Override
+    public String toCSVString () {
+        return super.toCSVString() + "," + position + "," + jerseyNumber + "," + goals + "," + playingStatus;
+    }
 }

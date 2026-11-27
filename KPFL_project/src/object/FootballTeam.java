@@ -12,11 +12,13 @@ import java.util.ArrayList;
 public class FootballTeam implements Serializable
 {
     private static final long serialVersionUID = 1L;
+    private static final int MAX_PLAYER = 25;
 
+    private String registrationNumber;
     private String teamName;
     private String parish;
-    private String registrationNumber;
     private int squadSize; // Maximum allowed players in the squad
+    private int coachNum;
     private String status; // Registered, Unregistered, Suspended
     private ArrayList<Player> players;
     private ArrayList<Coach> coaches;
@@ -27,7 +29,8 @@ public class FootballTeam implements Serializable
         this.teamName = "";
         this.parish = "";
         this.registrationNumber = "";
-        this.squadSize = 25;
+        this.squadSize = 0;
+        this.coachNum = 0;
         this.status = "Unregistered";
         this.players = new ArrayList<Player>();
         this.coaches = new ArrayList<Coach>();
@@ -169,6 +172,7 @@ public class FootballTeam implements Serializable
         }
 
         players.add(player);
+        squadSize++;
     }
 
     // Update an existing player's mutable details
@@ -241,6 +245,7 @@ public class FootballTeam implements Serializable
 
         coach.setTeamAssignment(this.teamName);
         coaches.add(coach);
+        coachNum++;
     }
 
     // Remove a coach by ID
@@ -309,10 +314,23 @@ public class FootballTeam implements Serializable
         }
         System.out.println("========================================");
     }
-
+    
     @Override
     public String toString()
     {
         return teamName + " (" + parish + ") | Reg#: " + registrationNumber + " | Status: " + status + " | Players: " + players.size() + "/" + squadSize;
     }
+    
+    public String toCSVString() {
+    	return registrationNumber + "," + teamName + "," + parish + "," + squadSize + "," + status;
+    	
+    }
+    
+    public Player getPlayer(int index) {
+        return players.get(index);
+    }
+    public Coach getCoach(int index) {
+        return coaches.get(index);
+    }
+    public int getCoachNum() { return coachNum; }
 }

@@ -42,7 +42,7 @@ public class Fixture {
 		
 		this.status = "Scheduled";
 		
-		this.officials = new Matchofficial[MAX_OFFICIALS];
+		this.officials = new MatchOfficial[MAX_OFFICIALS];
 		this.tickets = new Ticket[0];
 		
 		this.officialCount = 0;
@@ -344,53 +344,54 @@ public class Fixture {
 	
 	public Ticket sellTicket(Spectator spectator)
 	{
-	    // Check whether the spectator is null
-	    if (spectator == null)
-	    {
-	        throw new IllegalArgumentException("Spectator cannot be null.");
-	    }
+	// Check whether the spectator is null
+		if (spectator == null)
+		{
+			throw new IllegalArgumentException("Spectator cannot be null.");
+		}
+		
+		// Check whether a stadium has been assigned
+		if (stadium == null)
+		{
+			throw new IllegalArgumentException("Stadium has not been assigned.");
+		}
 
-	    // Check whether a stadium has been assigned
-	    if (stadium == null)
-	    {
-	        throw new IllegalArgumentException("Stadium has not been assigned.");
-	    }
+		// Check whether seats are available
+		if (stadium.getAvailableSeats(ticketsSold) <= 0)
+		{
+			throw new IllegalArgumentException("Stadium is at full capacity.");
+		}
 
-	    // Check whether seats are available
-	    if (stadium.getAvailableSeats(ticketsSold) <= 0)
-	    {
-	        throw new IllegalArgumentException("Stadium is at full capacity.");
-	    }
 
-	    // Create a new ticket
-	    Ticket newTicket = new Ticket(
-	        fixtureId + "-T" + (ticketsSold + 1),
-	        fixtureId,
+	// Create a new ticket
+	Ticket newTicket = new Ticket
+			(fixtureId + "-T" + (ticketsSold + 1),
+			fixtureId,
 	        ticketsSold + 1,
 	        stadium.getTicketPrice(),
-	        spectator
-	    );
+	        spectator);
 
-	    // Create a larger ticket array
-	    Ticket[] updatedTickets = new Ticket[tickets.length + 1];
-
-	    // Copy existing tickets
-	    for (int i = 0; i < tickets.length; i++)
-	    {
-	        updatedTickets[i] = tickets[i];
-	    }
-
-	    // Add the new ticket
-	    updatedTickets[tickets.length] = newTicket;
-
-	    // Update the ticket array
-	    tickets = updatedTickets;
-
-	    // Increase tickets sold
-	    ticketsSold++;
-
-	    return newTicket;
+		// Create a larger ticket array
+		Ticket[] updatedTickets = new Ticket[tickets.length + 1];
+	
+		// Copy existing tickets
+		for (int i = 0; i < tickets.length; i++) {
+			updatedTickets[i] = tickets[i];
+	
+			// Add the new ticket
+			updatedTickets[tickets.length] = newTicket;
+			
+			// Update the ticket array
+			tickets = updatedTickets;
+			
+			// Increase tickets sold
+			ticketsSold++;
+			
+			return newTicket;
+		}
+		return null;
 	}
+	
 	public void restoreTicket(Ticket ticket) {
 		// Check whether the ticket is null
 		if (ticket == null){
@@ -415,13 +416,11 @@ public class Fixture {
 					}
 				}
 
-		// Replace the old array
-		tickets = updatedTickets;
-
-		// Reduce the number of tickets sold
-		ticketsSold--;
-
-		return;
+				// Replace the old array
+				tickets = updatedTickets;
+		
+				// Reduce the number of tickets sold
+				ticketsSold--;
 			}
 		}
 

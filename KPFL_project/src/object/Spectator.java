@@ -1,5 +1,7 @@
 package object;
 
+import exceptions.LeagueValidationException;
+
 public class Spectator extends Person {
 	private static final long serialVersionUID = 1L;
 

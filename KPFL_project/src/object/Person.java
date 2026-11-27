@@ -111,4 +111,8 @@ public abstract class Person implements Serializable
     {
         return "ID: " + id + " | Name: " + name + " | Age: " + age + " | Gender: " + gender;
     }
+    
+    public String toCSVString() {
+        return id + "," + name + "," + age + "," + gender;
+    }
 }
