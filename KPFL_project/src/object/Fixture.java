@@ -528,7 +528,8 @@ public class Fixture {
 	@Override // replaces the inherited "toString" method
 	public String toString() {
 
-		return "Fixture ID: " + fixtureId
+		return "=======Fixture Details======"
+				+"Fixture ID: " + fixtureId
 				+ "\nHome Team: " + homeTeam
 				+ "\nAway Team: " + awayTeam
 				+ "\nStadium: " + stadium

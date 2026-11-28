@@ -35,7 +35,7 @@ public class MainMenu {
 	
 
     public MainMenu() throws InvalidDataException {
-        fileManager = new FileManager("src/data");
+        fileManager = new FileManager("src/test/data");
         LeagueCommissioner commissioner;
 		try {
 			commissioner = new LeagueCommissioner("COM001", "League Commissioner", 45, "Male", "Commissioner", 0);
@@ -68,9 +68,9 @@ public class MainMenu {
             System.out.println("6. Reports");
             System.out.println("7. Save all data");
             System.out.println("8. Load all data");
-            System.out.println("0. Exit");
-            System.out.print("Select Option: ");
-            choice = readChoice();
+            System.out.println("0. Exit");	
+            choice = readInt("Select Option:  ");
+
             
             if (choice == 1 ) teamMenu();
             else if (choice == 2) stadiumMenu();
@@ -93,12 +93,11 @@ public class MainMenu {
             System.out.println("4. Remove player        5. Add coach           6. Remove coach");
             System.out.println("7. List teams           8. Search team         9. Show team squad");
             System.out.println("0. Back");
-            System.out.print("Select option: ");
-            choice = readChoice();
+            choice = readInt("Select Option:  ");
             try { 
             	if (choice == 1) {
                     FootballTeam t = new FootballTeam(readString("Registration no: "), readString("Team name: "), readString("Parish: ")
-                    		,readInt("Squad Size: "), readString("Status: "));
+                    		,readInt("Squad Size: "), readString("Status(e.g Registered/Unregistered/Suspended): "));
                     league.registerTeam(t);                    
                 } else if (choice == 2) {
                     league.getCommissioner().suspendTeam(validTeam(readString("Team registration no: ")));
@@ -108,7 +107,7 @@ public class MainMenu {
                     FootballTeam t = validTeam(readString("Team registration no: ")); 
                     Player p = new Player(readString("Player ID: "), readString("Name: "), readInt("Age: "),
                             readString("Gender: "), readString("Position (GOALKEEPER/DEFENDER/MIDFIELDER/FORWARD): "),
-                            readInt("Jersey number: "), readInt("Total Goal: "),  readString("Playing Status: "));
+                            readInt("Jersey number: "), readInt("Total Goal: "),  readString("Playing Status(e.g Active/Injured/Suspended): "));
                     t.addPlayer(p);
                     System.out.println("Player added.");
                     
@@ -128,6 +127,8 @@ public class MainMenu {
                     
                 } else if (choice == 7) {
                     if (league.getTeamCount() == 0) System.out.println("No teams yet.");
+                    String header = "=============================TEAMS LIST===============================";
+                    System.out.println(header);
                     for (int i = 0; i < league.getTeamCount(); i++) {
                         System.out.println(league.getTeams()[i]);
                     }
@@ -170,6 +171,7 @@ public class MainMenu {
                 System.out.println("Error: " + e.getMessage());
             }
         }
+        saveAll();
     }
 	
 	private void stadiumMenu() {
@@ -178,8 +180,7 @@ public class MainMenu {
 			System.out.println("\n--- STADIUMS AND OFFICIALS ---");
             System.out.println("1. Register stadium     2. List stadiums       3. Change field condition");
             System.out.println("4. Register official    5. List officials      0. Back");
-            System.out.print("Select option: ");
-            choice = readChoice();
+            choice = readInt("Select Option:  ");
             try {
             	if (choice == 1) {
                     league.registerStadium(new Stadium(readString("Stadium ID: "), readString("Name: "),
@@ -219,8 +220,7 @@ public class MainMenu {
 			System.out.println("\n--- FIXTURES ---");
             System.out.println("1. Create fixture       2. List fixtures       3. Assign official");
             System.out.println("4. Record result        0. Back");
-            System.out.print("Select option: ");
-            choice = readChoice();
+            choice = readInt("Select Option:  ");
             try {
                 if (choice == 1) {
                     String id = readString("Fixture ID: ");
@@ -257,8 +257,7 @@ public class MainMenu {
 		while(choice != 0) {
 			System.out.println("\n--- SPECTATORS AND TICKETS ---");
             System.out.println("1. Register spectator   2. Sell ticket   3. Seats left for a fixture   0. Back");
-            System.out.print("Select option: ");
-            choice = readChoice();
+            choice = readInt("Select Option:  ");
             try {
             	if (choice == 1) {
                     if (spectatorCount >= MAX_SPECTATORS) throw new InvalidDataException("Spectator list is full.");
@@ -371,7 +370,7 @@ public class MainMenu {
         InventoryManager file = new InventoryManager(fileName);
         file.clear();
         for (int i = 0; i < shop.getProductCount(); i++) {
-            file.writeProduct(i, shop.getProduct(i));       // record i is written at position i
+            file.writeProduct(i, shop.getProduct(i));
         }
         file.close();
         System.out.println(shop.getProductCount() + " products saved.");
@@ -397,8 +396,7 @@ public class MainMenu {
     		System.out.println("1. Fixture schedule     2. Ticket sales        3. Shop sales");
     		System.out.println("4. Top scorers          5. Save all reports to a file");
     		System.out.println("0. Back");
-    		System.out.print("Select option: ");
-    		choice = readChoice();
+    		choice = readInt("Select Option: ");
     		try {
     			if (choice == 1) System.out.println(reports.fixtureScheduleReport());
     			else if (choice == 2) System.out.println(reports.ticketSalesReport());
@@ -467,17 +465,11 @@ public class MainMenu {
 	}
 	
 	
-	private int readChoice() {
-		try {
-			return Integer.parseInt(scanner.nextLine().trim());
-		} catch (NumberFormatException e) {
-			return -1;
-		}
-	}
-
+	
+	//Helpers
 	private String readString(String prompt) {
         System.out.print(prompt);
-        return scanner.nextLine().replace(",", " ");
+        return scanner.nextLine().trim().replace(",", " ");
     }
     private int readInt(String prompt) {
         while (true) {
