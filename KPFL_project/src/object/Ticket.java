@@ -110,7 +110,7 @@ public class Ticket
     }
 
     // Format information for file storage
-    public String toCSVString()
+    public String toFileString()
     {
         String spectatorId = "";
 

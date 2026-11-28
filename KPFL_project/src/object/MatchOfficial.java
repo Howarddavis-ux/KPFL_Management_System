@@ -93,8 +93,8 @@ public class MatchOfficial extends Person
     }
 
     @Override
-    public String toCSVString()
+    public String toFileString()
     {
-        return super.toCSVString() + "," + officiatingRole + "," + rank + "," + available;
+        return super.toFileString() + "," + officiatingRole + "," + rank + "," + available;
     }
 }

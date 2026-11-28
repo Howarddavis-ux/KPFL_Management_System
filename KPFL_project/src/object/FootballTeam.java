@@ -333,7 +333,7 @@ public class FootballTeam implements Serializable
         return teamName + " (" + parish + ") | Reg#: " + registrationNumber + " | Status: " + status + " | Players: " + getTeamSize() + "/" + squadSize;
     }
     
-    public String toCSVString() {
+    public String toFileString() {
     	return registrationNumber + "," + teamName + "," + parish + "," + squadSize + "," + status;
     	
     }

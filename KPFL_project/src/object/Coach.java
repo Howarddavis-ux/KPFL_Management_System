@@ -82,11 +82,8 @@ public class Coach extends Person
     @Override
     public void displayInfo()
     {
-        System.out.println("=== Coach Details ===");
-        System.out.println(super.toString());
-        System.out.println("Qualification: " + qualification);
-        System.out.println("Coaching Role: " + coachingRole);
-        System.out.println("Assigned Team: " + teamAssignment);
+        System.out.printf("| %-6s | %-20s | %3d | %-6s | %-18s | %-15s | %-22s |%n",
+                id, name, age, gender, qualification, coachingRole, teamAssignment);
     }
 
     @Override
@@ -96,7 +93,7 @@ public class Coach extends Person
     }
     
     @Override
-    public String toCSVString() {
-    	return super.toCSVString() + "," + qualification + "," + coachingRole + "," + teamAssignment;
+    public String toFileString() {
+    	return super.toFileString() + "," + qualification + "," + coachingRole + "," + teamAssignment;
     }
 }
