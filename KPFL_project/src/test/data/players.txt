@@ -1,5 +1,0 @@
-001,101,Andre Blake,25,Male,Goalkeeper,1,0,Active
-001,103,Damion Lowe,28,Male,Defender,5,3,Active
-002,102,Khadija Shaw,23,Female,Forward,9,18,Active
-002,104,Traci-Ann Campbell,16,Female,Midfielder,8,2,Active
-003,105,Leon Bailey,26,Male,Forward,7,11,Active

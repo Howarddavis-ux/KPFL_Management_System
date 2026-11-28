@@ -1,0 +1,3 @@
+SPEC-001,Micheal Jackson,40,Male,876-555-0101
+SPEC-002,Shanae Campbell,24,Female,876-555-0202
+SPEC-003,Devon Reid,41,Male,876-555-0303

@@ -1,3 +1,0 @@
-OFF-01,Daneon Parchment,38,Male,Referee,FIFA,true
-OFF-02,Ojay Duhaney,34,Male,Assistant Referee,National,true
-OFF-03,Stephanie Dale-Yee,31,Female,Fourth Official,Regional,false
