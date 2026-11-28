@@ -91,4 +91,10 @@ public class MatchOfficial extends Person
     {
         return super.toString() + " | Role: " + officiatingRole + " | Rank: " + rank + " | Available: " + (available ? "Yes" : "No");
     }
+
+    @Override
+    public String toCSVString()
+    {
+        return super.toCSVString() + "," + officiatingRole + "," + rank + "," + available;
+    }
 }

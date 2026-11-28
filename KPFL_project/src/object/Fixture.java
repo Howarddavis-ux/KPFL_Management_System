@@ -33,12 +33,12 @@ public class Fixture {
 	//Primary Constructor (or parameterized constructor)
 	public Fixture(String fixtureId, FootballTeam homeTeam, FootballTeam awayTeam, Stadium stadium, String date, String time) {
 		//allows for fixture details when creating a new match
-		this.fixtureId = fixtureId;
-		this.homeTeam = homeTeam;
-		this.awayTeam = awayTeam;
-		this.stadium = stadium;
-		this.date = date;
-		this.time = time;
+		setFixtureId(fixtureId);
+		setHomeTeam(homeTeam);
+		setAwayTeam(awayTeam);
+		setStadium(stadium);
+		setDate(date);
+		setTime(time);
 		
 		this.status = "Scheduled";
 		
@@ -145,7 +145,7 @@ public class Fixture {
 		if (time == null || time.trim().isEmpty()) {//validation check block: checks whether time was left empty - trim() removes spaces from beginning and end - isEmpty() checks whether anything remains and rejects blank dates
 			throw new IllegalArgumentException("Fixture time cannot be empty.");//rejects null or blank values
 		}
-		this.time = time;
+		this.time = time.trim();
 	}
 
 
@@ -159,7 +159,7 @@ public class Fixture {
 			throw new IllegalArgumentException("Fixture status cannot be empty.");//rejects null or blank values
 		}
 		
-		this.status = status;
+		this.status = status.trim();
 	}
 
 
@@ -334,7 +334,8 @@ public class Fixture {
 		for (int i = 0; i < officialCount; i++) 
 		{
 
-			if (officials[i].equals(official)) //.equals() compares the official being checked with the officials already in the array - object references are compared
+			if (officials[i].equals(official)
+					|| (officials[i].getId() != null && officials[i].getId().equalsIgnoreCase(official.getId())))
 			{
 				return true; //if a match is found, returns true
 			}
@@ -377,55 +378,36 @@ public class Fixture {
 		// Copy existing tickets
 		for (int i = 0; i < tickets.length; i++) {
 			updatedTickets[i] = tickets[i];
-	
-			// Add the new ticket
-			updatedTickets[tickets.length] = newTicket;
-			
-			// Update the ticket array
-			tickets = updatedTickets;
-			
-			// Increase tickets sold
-			ticketsSold++;
-			
-			return newTicket;
 		}
-		return null;
+
+		// Add the new ticket
+		updatedTickets[tickets.length] = newTicket;
+
+		// Update the ticket array
+		tickets = updatedTickets;
+
+		// Increase tickets sold
+		ticketsSold++;
+
+		return newTicket;
 	}
 	
 	public void restoreTicket(Ticket ticket) {
 		// Check whether the ticket is null
-		if (ticket == null){
+		if (ticket == null) {
 			throw new IllegalArgumentException("Ticket cannot be null.");
 		}
-
-		// Search for the ticket in the array
-		for (int i = 0; i < tickets.length; i++) 
-		{
-			// Check whether this is the ticket being restored
-			if (tickets[i] == ticket) 
-			{
-				// Create a smaller array
-				Ticket[] updatedTickets = new Ticket[tickets.length - 1];
-				// Copy all tickets except the restored ticket
-				for (int j = 0, k = 0; j < tickets.length; j++) 
-				{
-					if (j != i) 
-					{
-						updatedTickets[k] = tickets[j];
-						k++;
-					}
-				}
-
-				// Replace the old array
-				tickets = updatedTickets;
-		
-				// Reduce the number of tickets sold
-				ticketsSold--;
-			}
+		if (ticket.getFixtureId() == null || !ticket.getFixtureId().equalsIgnoreCase(this.fixtureId)) {
+			throw new IllegalArgumentException("Ticket does not belong to this fixture.");
 		}
 
-		// Ticket was not found in this fixture
-		throw new IllegalArgumentException("Ticket does not belong to this fixture.");
+		Ticket[] updatedTickets = new Ticket[tickets.length + 1];
+		for (int i = 0; i < tickets.length; i++) {
+			updatedTickets[i] = tickets[i];
+		}
+		updatedTickets[tickets.length] = ticket;
+		tickets = updatedTickets;
+		ticketsSold++;
 	}
 	
 	public void recordResult(int homeScore, int awayScore) {
@@ -496,21 +478,27 @@ public class Fixture {
 		}
 
 		// Check whether the team is the home or away team
-		return homeTeam == team || awayTeam == team;
+		return sameTeam(homeTeam, team) || sameTeam(awayTeam, team);
 	}
 	
 	public boolean sameSlot(Fixture obj) {
 
-		// Check whether the other fixture exists
-		if (obj == null) 
+		// Check whether the other fixture exists and both have date/time values
+		if (obj == null || this.date == null || this.time == null || obj.date == null || obj.time == null) 
 		{
 			return false;
 		}
 
 		// Compare the fixture dates and times
-		return this.date.equals(obj.date)&& this.time.equals(obj.time);
+		return this.date.equals(obj.date) && this.time.equals(obj.time);
 	}
 	
+	private static boolean sameTeam(FootballTeam a, FootballTeam b) {
+		if (a == null || b == null) return false;
+		if (a == b) return true;
+		return a.getRegistrationNumber() != null && a.getRegistrationNumber().equalsIgnoreCase(b.getRegistrationNumber());
+	}
+
 	public boolean clashesWith(Fixture obj) 
 	{
 
@@ -528,8 +516,18 @@ public class Fixture {
 		}
 
 		// Check whether both fixtures involve the same team
-		if (this.homeTeam == obj.homeTeam || this.homeTeam == obj.awayTeam || this.awayTeam == obj.homeTeam || this.awayTeam == obj.awayTeam) {
+		if (sameTeam(this.homeTeam, obj.homeTeam) || sameTeam(this.homeTeam, obj.awayTeam)
+				|| sameTeam(this.awayTeam, obj.homeTeam) || sameTeam(this.awayTeam, obj.awayTeam)) {
 			return true;
+		}
+
+		// Check whether both fixtures use the same stadium
+		if (this.stadium != null && obj.stadium != null) {
+			if (this.stadium == obj.stadium
+					|| (this.stadium.getStadiumId() != null
+							&& this.stadium.getStadiumId().equalsIgnoreCase(obj.stadium.getStadiumId()))) {
+				return true;
+			}
 		}
 		
 		// Check whether fixtures share an official
@@ -537,7 +535,9 @@ public class Fixture {
 	    for (int i = 0; i < this.officialCount; i++) {
 	        for (int j = 0; j < obj.officialCount; j++)
 	        {
-	            if (this.officials[i].equals(obj.officials[j]))
+	            if (this.officials[i].equals(obj.officials[j])
+	                    || (this.officials[i].getId() != null
+	                            && this.officials[i].getId().equalsIgnoreCase(obj.officials[j].getId())))
 	            {
 	                return true;
 	            }
@@ -548,19 +548,18 @@ public class Fixture {
 	}
 	public String toFileString() 
 	{
-
+		String officialIds = "-";
+        if (officialCount > 0) {
+            officialIds = officials[0].getId();
+            for (int i = 1; i < officialCount; i++) {
+                officialIds = officialIds + ";" + officials[i].getId();
+            }
+        }
 		// Convert fixture information into a comma-separated line
-		return fixtureId + ","
-		+ homeTeam + ","
-		+ awayTeam + ","
-		+ stadium + ","
-		+ date + ","
-		+ time + ","
-		+ status + ","
-		+ homeScore + ","
-		+ awayScore + ","
-		+ resultRecorded + ","
-		+ ticketsSold;
+        return fixtureId + "," + homeTeam.getRegistrationNumber() + "," + awayTeam.getRegistrationNumber() + ","
+                + stadium.getStadiumId() + "," + date + "," + time + "," + status + "," + homeScore + ","
+                + awayScore + "," + resultRecorded + "," + officialIds;
+
 	}
 		
 	@Override //replaces the inherited "toString" method

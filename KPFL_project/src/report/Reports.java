@@ -95,7 +95,7 @@ public class Reports {
 	            gct = gct + f.getTicket(t).getGctAmount();
 	        }
 	        int capacity = f.getStadium().getSeatingCapacity();
-	        double percent = (f.getTicketsSold() * 100.0) / capacity;
+	        double percent = capacity > 0 ? (f.getTicketsSold() * 100.0) / capacity : 0.0;
 	        String match = f.getHomeTeam().getTeamName() + " v " + f.getAwayTeam().getTeamName();
 	        if (match.length() > 28) {
 	            match = match.substring(0, 28);
@@ -136,12 +136,16 @@ public class Reports {
 	public String topScorersReport() {
 	    String r = title("TOP SCORERS");
 	    
-	    Player[] scorers = new Player[FootballLeague.MAX_TEAMS * FootballTeam.MAX_PLAYERS];
-	    String[] teamNames = new String[scorers.length];
+	    int totalPlayers = 0;
+	    for (int t = 0; t < league.getTeamCount(); t++) {
+	        totalPlayers += league.getTeams()[t].getTeamSize();
+	    }
+	    Player[] scorers = new Player[totalPlayers];
+	    String[] teamNames = new String[totalPlayers];
 	    int count = 0;
 	    for (int t = 0; t < league.getTeamCount(); t++) {
 	        FootballTeam team = league.getTeams()[t];
-	        for (int p = 0; p < team.getSquadSize(); p++) {
+	        for (int p = 0; p < team.getTeamSize(); p++) {
 	            if (team.getPlayer(p).getGoals() > 0) {
 	                scorers[count] = team.getPlayer(p);
 	                teamNames[count] = team.getTeamName();

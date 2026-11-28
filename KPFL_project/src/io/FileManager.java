@@ -73,12 +73,11 @@ public class FileManager {
 		return lines;
 	}
 	
-	public void saveTeams(FootballTeam [] teams, int count) throws IOException {
-		String[] lines = new String[count];
-		for (int i = 0; i < count; i++) {
-			lines[i] = teams[i].toCSVString();
-		}
-		storeLines("teams.txt", lines, count);
+	//Team
+	public void saveTeams(FootballTeam[] teams, int count) throws IOException {
+	    String[] lines = new String[count];
+	    for (int i = 0; i < count; i++) lines[i] = teams[i].toCSVString();
+	    storeLines("teams.txt", lines, count);
 	}
 	
 	public FootballTeam[] loadTeams() throws IOException {
@@ -88,7 +87,6 @@ public class FileManager {
 	        try {
 	            String[] f = lines[i].split(",");
 	            teams[i] = new FootballTeam(f[0], f[1], f[2], Integer.parseInt(f[3]), f[4]);
-	            teams[i].setStatus(f[4]);
 	        } catch (Exception e) {
 	            throw new IOException("Bad line in teams.txt: " + lines[i], e);
 	        }
@@ -96,61 +94,48 @@ public class FileManager {
 	    return teams;
 	}
 	
+	//Player
 	public void savePlayers(FootballTeam[] teams, int teamCount) throws IOException {
-		int total = 0;
-		for(int t = 0; t < teamCount; t++) {
-			total = total + teams[t].getSquadSize();
-		}
-		
-		String[] lines = new String[total];
-		int index = 0;
-		
-		for (int t = 0; t < teamCount; t++) {
-			for(int p = 0; p < teams[t].getSquadSize(); p++) {
-				lines[index] = teams[t].getRegistrationNumber() + "," + teams[t].getPlayer(p).toCSVString();
-				index++;
-			}
-		}
-		storeLines("players.txt", lines, total);
+	    int total = 0;
+	    for (int t = 0; t < teamCount; t++) total += teams[t].getPlayers().size();
+
+	    String[] lines = new String[total];
+	    int index = 0;
+	    for (int t = 0; t < teamCount; t++) {
+	        for (int p = 0; p < teams[t].getPlayers().size(); p++) {
+	            lines[index++] = teams[t].getRegistrationNumber() + "," + teams[t].getPlayer(p).toCSVString();
+	        }
+	    }
+	    storeLines("players.txt", lines, total);
 	}
 	
 	public void loadPlayers(FootballTeam[] teams) throws IOException {
-        String[] lines = retrieveAllLines("players.txt");
-        
-        for (int i = 0; i < lines.length; i++) {
-            try {
-                String[] f = lines[i].split(",");
-                FootballTeam team = findTeam(teams, f[0]);
-                
-                Player p = new Player();
-                p.addGoals(Integer.parseInt(f[7]));
-                p.setPlayingStatus(f[8]);
-                
-                team.addPlayer(p);
-            } catch (Exception e) {
-                throw new IOException("Bad line in players.txt: " + lines[i]);
-            }
-        }
-    }
-	
-	//Might remove teamCount parameter and make it auto
-	//would also need to pass address of array
-	
+	    String[] lines = retrieveAllLines("players.txt");
+	    for (int i = 0; i < lines.length; i++) {
+	        try {
+	            String[] f = lines[i].split(",");
+	            FootballTeam team = findTeam(teams, f[0]);
+	            team.addPlayer(new Player(f[1], f[2], Integer.parseInt(f[3]), f[4],
+	                    f[5], Integer.parseInt(f[6]), Integer.parseInt(f[7]), f[8]));
+	        } catch (Exception e) {
+	            throw new IOException("Bad line in players.txt: " + lines[i] + " (" + e.getMessage() + ")", e);
+	        }
+	    }
+	}
+		
 	//Coaches
-	public void saveCoaches(FootballTeam[] teams, int teamCount) throws IOException{
-		int total = 0;
-		for (int t = 0; t < teamCount; t++) {
-			total = total + teams[t].getCoachNum();
-		}
-		String[] lines = new String[total];
-		int index = 0;
-		for (int t = 0; t < teamCount; t++) {
-		    for (int c = 0; c < teams[t].getCoachNum(); c++) {
-		        lines[index] = teams[t].getRegistrationNumber() + "," + teams[t].getCoach(c).toCSVString();
-		        index++;
-		    }
-		}
-		storeLines("coaches.txt", lines, total);
+	public void saveCoaches(FootballTeam[] teams, int teamCount) throws IOException {
+	    int total = 0;
+	    for (int t = 0; t < teamCount; t++) total += teams[t].getCoaches().size();
+
+	    String[] lines = new String[total];
+	    int index = 0;
+	    for (int t = 0; t < teamCount; t++) {
+	        for (int c = 0; c < teams[t].getCoaches().size(); c++) {
+	            lines[index++] = teams[t].getRegistrationNumber() + "," + teams[t].getCoach(c).toCSVString();
+	        }
+	    }
+	    storeLines("coaches.txt", lines, total);
 	}
 	
 	public void loadCoaches(FootballTeam[] teams) throws IOException {
@@ -261,6 +246,9 @@ public class FileManager {
                         stadium = stadiums[s];
                     }
                 }
+                if (stadium == null) {
+                    throw new IOException("Unknown stadium " + f[3]);
+                }
                 fixtures[i] = new Fixture(f[0], home, away, stadium, f[4], f[5]);
                 fixtures[i].restore(f[6], Integer.parseInt(f[7]), Integer.parseInt(f[8]), Boolean.parseBoolean(f[9]));
                 if (!f[10].equals("-")) {
@@ -301,17 +289,22 @@ public class FileManager {
         String[] lines = retrieveAllLines("tickets.txt");
         for (int i = 0; i < lines.length; i++) {
             try {
-                String[] f = lines[i].split(",");
+                String[] f = lines[i].split(",", -1);
                 Fixture fixture = null;
                 for (int x = 0; x < fixtures.length; x++) {
-                    if (fixtures[x].getFixtureId().equalsIgnoreCase(f[0])) {
+                    if (fixtures[x].getFixtureId().equalsIgnoreCase(f[1])) {
                         fixture = fixtures[x];
                     }
                 }
+                if (fixture == null) {
+                    throw new IOException("Unknown fixture " + f[1]);
+                }
                 Spectator holder = null;
-                for (int s = 0; s < spectators.length; s++) {
-                    if (spectators[s].getId().equalsIgnoreCase(f[4])) {
-                        holder = spectators[s];
+                if (!f[4].isEmpty()) {
+                    for (int s = 0; s < spectators.length; s++) {
+                        if (spectators[s].getId().equalsIgnoreCase(f[4])) {
+                            holder = spectators[s];
+                        }
                     }
                 }
                 fixture.restoreTicket(new Ticket(f[0], f[1], Integer.parseInt(f[2]), Double.parseDouble(f[3]), holder));
@@ -321,12 +314,9 @@ public class FileManager {
         }
     }
 	
-	private FootballTeam findTeam(FootballTeam[] teams, String registrationNumber) {
-		 for (int i = 0; i < teams.length; i++) {
-			 if(teams[i].getRegistrationNumber() == registrationNumber) {
-				 return teams[i];
-			 }
-		 }
-	 	return null;
-	}
+    private FootballTeam findTeam(FootballTeam[] teams, String regNo) throws IOException {
+        for (FootballTeam t : teams)
+            if (t.getRegistrationNumber().equalsIgnoreCase(regNo.trim())) return t;
+        throw new IOException("Unknown team " + regNo);
+    }
 }

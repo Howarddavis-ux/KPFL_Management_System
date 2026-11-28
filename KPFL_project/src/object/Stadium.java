@@ -16,6 +16,7 @@ public class Stadium
 	public Stadium()
 	{
 		//empty...java gives instance variables default values such as null, 0, 0.0 and false...
+		this.shop = new StadiumShop("SHOP-DEFAULT");
 	}
 	
 	//Primary Constructor (or parameterized constructor)
@@ -27,6 +28,7 @@ public class Stadium
 		this.setSeatingCapacity(seatingCapacity);
 		this.setFieldCondition(fieldCondition);
 		this.setTicketPrice(ticketPrice);
+		this.shop = new StadiumShop("SHOP-" + this.stadiumId);
 	}//validation rules apply by calling the setters inside the primary constructor - prevents user from creating an invalid Stadium obj
 	
 	//Copy Constructor
@@ -42,7 +44,7 @@ public class Stadium
 		this.seatingCapacity = obj.seatingCapacity;
 		this.fieldCondition = obj.fieldCondition;
 		this.ticketPrice = obj.ticketPrice;
-		this.shop = obj.shop;
+		this.shop = obj.shop != null ? obj.shop : new StadiumShop("SHOP-" + this.stadiumId);
 	}
 	
 	//Getters and Setters
@@ -147,7 +149,9 @@ public class Stadium
 	//Methods
 	public boolean isUsable()//checks whether stadium is suitable for a match
 	{
-		return fieldCondition.equalsIgnoreCase("True");//equalsIgnoreCase string input  is not case sensitive
+		return fieldCondition != null
+				&& !fieldCondition.trim().isEmpty()
+				&& !fieldCondition.trim().equalsIgnoreCase("Closed");
 	}
 	
 	public int getAvailableSeats(int ticketsSold)//calculates the number of available seats
