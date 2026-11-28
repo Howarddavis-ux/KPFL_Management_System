@@ -76,7 +76,7 @@ public class FileManager {
 	//Team
 	public void saveTeams(FootballTeam[] teams, int count) throws IOException {
 	    String[] lines = new String[count];
-	    for (int i = 0; i < count; i++) lines[i] = teams[i].toCSVString();
+	    for (int i = 0; i < count; i++) lines[i] = teams[i].toFileString();
 	    storeLines("teams.txt", lines, count);
 	}
 	
@@ -103,7 +103,7 @@ public class FileManager {
 	    int index = 0;
 	    for (int t = 0; t < teamCount; t++) {
 	        for (int p = 0; p < teams[t].getPlayers().size(); p++) {
-	            lines[index++] = teams[t].getRegistrationNumber() + "," + teams[t].getPlayer(p).toCSVString();
+	            lines[index++] = teams[t].getRegistrationNumber() + "," + teams[t].getPlayer(p).toFileString();
 	        }
 	    }
 	    storeLines("players.txt", lines, total);
@@ -132,7 +132,7 @@ public class FileManager {
 	    int index = 0;
 	    for (int t = 0; t < teamCount; t++) {
 	        for (int c = 0; c < teams[t].getCoaches().size(); c++) {
-	            lines[index++] = teams[t].getRegistrationNumber() + "," + teams[t].getCoach(c).toCSVString();
+	            lines[index++] = teams[t].getRegistrationNumber() + "," + teams[t].getCoach(c).toFileString();
 	        }
 	    }
 	    storeLines("coaches.txt", lines, total);
@@ -179,7 +179,7 @@ public class FileManager {
 	public void saveOfficials(MatchOfficial[] officials, int count) throws IOException {
 	    String[] lines = new String[count];
 	    for (int i = 0; i < count; i++) {
-	        lines[i] = officials[i].toCSVString();
+	        lines[i] = officials[i].toFileString();
 	    }
 	    storeLines("officials.txt", lines, count);
 	}
@@ -278,7 +278,7 @@ public class FileManager {
         int index = 0;
         for (int f = 0; f < fixtureCount; f++) {
             for (int t = 0; t < fixtures[f].getTicketsSold(); t++) {
-                lines[index] = fixtures[f].getTicket(t).toCSVString();
+                lines[index] = fixtures[f].getTicket(t).toFileString();
                 index++;
             }
         }

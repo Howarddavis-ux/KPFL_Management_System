@@ -123,12 +123,8 @@ public class Player extends Person
     @Override
     public void displayInfo()
     {
-        System.out.println("=== Player Details ===");
-        System.out.println(super.toString());
-        System.out.println("Position: " + position);
-        System.out.println("Jersey Number: " + jerseyNumber);
-        System.out.println("Goals Scored: " + goals);
-        System.out.println("Playing Status: " + playingStatus);
+    	System.out.printf("| %-4s | %-18s | %3d | %-6s | %-10s | %7d | %5d | %-14s |%n",
+                id, name, age, gender, position, jerseyNumber, goals, playingStatus);
     }
 
     @Override
@@ -138,7 +134,7 @@ public class Player extends Person
     }
     
     @Override
-    public String toCSVString () {
-        return super.toCSVString() + "," + position + "," + jerseyNumber + "," + goals + "," + playingStatus;
+    public String toFileString () {
+        return super.toFileString() + "," + position + "," + jerseyNumber + "," + goals + "," + playingStatus;
     }
 }

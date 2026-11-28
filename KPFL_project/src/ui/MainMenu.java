@@ -35,7 +35,7 @@ public class MainMenu {
 	
 
     public MainMenu() throws InvalidDataException {
-        fileManager = new FileManager("src/test/data");
+        fileManager = new FileManager("src/data");
         LeagueCommissioner commissioner;
 		try {
 			commissioner = new LeagueCommissioner("COM001", "League Commissioner", 45, "Male", "Commissioner", 0);
@@ -139,13 +139,30 @@ public class MainMenu {
                 } else if (choice == 9) {
                     FootballTeam t = validTeam(readString("Team registration no: "));
                     System.out.println(t);
+                    String borderP = "+------+--------------------+-----+--------+------------+---------+-------+----------------+";
+                    System.out.println(borderP);
+                    System.out.println("========================================Players=============================================");
+                    System.out.println(borderP);
+                    System.out.printf("| %-4s | %-18s | %-3s | %-6s | %-10s | %-7s | %-5s | %-14s |%n",
+                            "ID", "Name", "Age", "Gender", "Position", "Jersey", "Goals", "Status");
+                    System.out.println(borderP);
                     for (int i = 0; i < t.getPlayers().size(); i++) {
                     	t.getPlayer(i).displayInfo();
-                    	System.out.println("\n");
+                    	System.out.println(borderP);
                     }
+                    
+                	String borderC = "+--------+----------------------+-----+--------+--------------------+-----------------+------------------------+";
+                	System.out.println(borderC);
+                    System.out.println("===================================================Coaches======================================================");
+                    System.out.println(borderC);
+                    
+                    System.out.printf("| %-6s | %-20s | %-3s | %-6s | %-18s | %-15s | %-22s |%n",
+                            "ID", "Name", "Age", "Gender", "Qualification", "Role", "Team");
+                    
+                    System.out.println(borderC);
                     for (int i = 0; i < t.getCoaches().size(); i++) {
                     	t.getCoach(i).displayInfo();
-                    	System.out.println(" ");
+                    	System.out.println(borderC);
                     }
                 }
             	
@@ -391,7 +408,7 @@ public class MainMenu {
     				String all = reports.fixtureScheduleReport() + "\n" + reports.ticketSalesReport() + "\n"
     						+ reports.shopSalesReport() + "\n" + reports.topScorersReport();
     				reports.saveReport(all, fileManager.path("report.txt"));
-    				System.out.println("Reports saved to " + fileManager.path("report.txt"));
+    				System.out.println("Reports Save Sucessfully ");
     			}
     		} catch (Exception e) {
     			System.out.println("Error: " + e.getMessage());
@@ -417,7 +434,7 @@ public class MainMenu {
     
 	private void loadAll() {
 	    try {
-	        FootballLeague fresh = new FootballLeague(league.getLeagueName(), league.getSeason(), league.getCommissioner());
+	        FootballLeague fresh = new FootballLeague(league.getLeagueName(), league.getSeason(), league.getCommissioner());//Fresh Vegetable - Tony Rebel
 	
 	        FootballTeam[] teams = fileManager.loadTeams();
 	        for (int i = 0; i < teams.length; i++) fresh.registerTeam(teams[i]);
