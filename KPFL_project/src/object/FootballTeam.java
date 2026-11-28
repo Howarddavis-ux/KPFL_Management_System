@@ -330,7 +330,7 @@ public class FootballTeam implements Serializable
     @Override
     public String toString()
     {
-        return teamName + " (" + parish + ") | Reg#: " + registrationNumber + " | Status: " + status + " | Players: " + getTeamSize() + "/" + squadSize;
+        return  "Reg#: " + registrationNumber + " | "+ teamName + " (" + parish + ") | Status: " + status + " | Players: " + getTeamSize() + "/" + squadSize;
     }
     
     public String toFileString() {

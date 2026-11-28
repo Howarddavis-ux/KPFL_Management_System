@@ -1,3 +1,0 @@
-SPEC-01,Marcus Brown,29,Male,876-555-0101
-SPEC-02,Shanae Campbell,24,Female,876-555-0202
-SPEC-03,Devon Reid,41,Male,876-555-0303

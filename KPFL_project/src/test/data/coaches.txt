@@ -1,3 +1,0 @@
-001,C-01,Theodore Whitmore,51,Male,UEFA A License,Head Coach,Portmore United FC
-002,C-02,Lorne Donaldson,58,Male,USSF Pro License,Head Coach,Kingston Strikers SC
-003,C-03,Paul Hall,52,Male,UEFA Pro License,Head Coach,Harbour View FC

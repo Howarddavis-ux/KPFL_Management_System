@@ -1,3 +1,0 @@
-001,Portmore United FC,St. Catherine,22,Registered
-002,Kingston Strikers SC,Kingston,18,Unregistered
-003,Harbour View FC,Kingston,25,Registered
