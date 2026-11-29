@@ -173,10 +173,10 @@ public class Stadium
 	public String toString()//formats stadium info for displaying on screen
 	{
 		return "Stadium ID: " + stadiumId
-				+ "Name: " + name
-				+ "Location: " + location
-				+ "Seating Capacity: " + seatingCapacity
-				+ "Field Condition: " + fieldCondition
-				+ "Ticket Price: $" + ticketPrice;
+				+ " | Name: " + name
+				+ " | Location: " + location
+				+ " | Seating Capacity: " + seatingCapacity
+				+ " | Field Condition: " + fieldCondition
+				+ " | Ticket Price: $" + ticketPrice;
 	}
 }

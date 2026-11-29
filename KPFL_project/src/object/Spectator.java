@@ -49,17 +49,17 @@ public class Spectator extends Person {
         return "Spectator";
     }
 
-    @Override
-    public void displayInfo()
-    {
-        System.out.println("=== Spectator Details ===");
-        System.out.println(super.toString());
-        System.out.println("Contact Number: " + contactNumber);
-    }
 
     public String getRole()
     {
         return getRoleDescription();
+    }
+    
+    @Override
+    public void displayInfo()
+    {
+        System.out.printf("| %-6s | %-20s | %-18s |%n",
+                id, name, age, gender, contactNumber);
     }
 
     public String toFileString()

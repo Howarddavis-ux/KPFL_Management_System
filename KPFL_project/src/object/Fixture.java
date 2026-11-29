@@ -529,7 +529,7 @@ public class Fixture {
 	public String toString() {
 
 		return "=======Fixture Details======"
-				+"Fixture ID: " + fixtureId
+				+"\nFixture ID: " + fixtureId
 				+ "\nHome Team: " + homeTeam
 				+ "\nAway Team: " + awayTeam
 				+ "\nStadium: " + stadium
