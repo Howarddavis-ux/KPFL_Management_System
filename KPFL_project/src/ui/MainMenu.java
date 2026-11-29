@@ -206,14 +206,14 @@ public class MainMenu {
                 } else if (choice == 4) {
                     league.registerOfficial(new MatchOfficial(readString("Official ID (e.g. OFF-003): "), readString("Name: "),
                             readInt("Age: "), readString("Gender: "), readString("Role (REFEREE/ASSISTANT REFEREE/FOURTH OFFICIAL): "),
-                            readString("Rank:"), Boolean.parseBoolean(readString("Available (YES/NO): "))));
+                            readString("Rank (FIFA/National/Regional):"), Boolean.parseBoolean(readString("Available (True/False): "))));
                     System.out.println("Official registered.");
                     
                 } else if (choice == 5) {
                     if (league.getOfficialCount() == 0) System.out.println("No officials yet.");
                     System.out.println("========================== MATCH OFFICIALS ==============================");
                     for (int i = 0; i < league.getOfficialCount(); i++) {
-                    	System.out.print("[" + (i + 1) + "]");
+                    	System.out.print("\n=[" + (i + 1) + "]");
                     	league.getOfficials()[i].displayInfo();
                     }
                 }
@@ -236,7 +236,7 @@ public class MainMenu {
                     FootballTeam home = validTeam(readString("Home team reg no: "));
                     FootballTeam away = validTeam(readString("Away team reg no: "));
                     Stadium stadium = validStadium(readString("Stadium ID: "));
-                    String date = readString("Date (yyyy-MM-dd): ");
+                    String date = readString("Date (dd-mm-yyyy): ");
                     String time = readString("Time (HH:mm): ");
                     league.createFixture(id, home, away, stadium, date, time);
                     System.out.println("Fixture created.");
@@ -244,18 +244,18 @@ public class MainMenu {
                 } else if (choice == 2) {
                     if (league.getFixtureCount() == 0) System.out.println("No fixtures yet.");
                     for (int i = 0; i < league.getFixtureCount(); i++) {
-                    	System.out.print("[" + (i + 1) + "]");
+                    	System.out.print("\n=[" + (i + 1) + "]");
                     	System.out.println(league.getFixtures()[i].toString());
                     }
                     
                 } else if (choice == 3) {
-                    Fixture f = validFixture(readString("Fixture ID (e.g. FIX-000)): "));
+                    Fixture f = validFixture(readString("Fixture ID (e.g. FIX-000): "));
                     MatchOfficial o = league.findOfficial(readString("Official ID (e.g. OFF-000): "));
                     league.assignOfficial(f, o);
                     System.out.println("Official assigned.");
                     
                 } else if (choice == 4) {
-                    league.recordResult(readString("Fixture ID: "), readInt("Home score: "), readInt("Away score: "));
+                    league.recordResult(readString("Fixture ID (e.g. FIX-000): "), readInt("Home score: "), readInt("Away score: "));
                     System.out.println("Result recorded.");
                 }            	
             }catch(Exception e) {
@@ -326,7 +326,7 @@ public class MainMenu {
 				if (choice == 1) {
 					shop.addProduct(new Merchandise(readString("Product ID (e.g. MER-000): "), readString("Name: "),
 							readDouble("Price (J$, includes GCT): "), readInt("Quantity: "),
-							readString("Type (JERSEY/FLAG/CAP): "), readString("Size: ")));
+							readString("Type: "), readString("Size: ")));
 					System.out.println("Merchandise added.");
 					
 				} else if (choice == 2) {
